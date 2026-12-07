@@ -3,6 +3,8 @@ import os
 PAIRS = [
     ("halo", "halo! ada yang bisa aku bantu?"),
     ("hai", "hai! senang ngobrol denganmu."),
+    ("hi", "hai! ada yang bisa aku bantu?"),
+    ("hello", "hello! senang ngobrol denganmu."),
     ("apa kabar", "aku baik, terima kasih. kamu gimana?"),
     ("kabar baik", "senang mendengarnya!"),
     ("siapa kamu", "aku CharChatNN, chatbot kecil berbasis neural network dari nol."),
@@ -34,10 +36,6 @@ PAIRS = [
     ("apa itu ai", "AI adalah bidang yang membuat sistem bisa melakukan tugas cerdas."),
     ("jelaskan proyek ini", "proyek ini adalah chatbot terminal dengan neural network dari nol di C++."),
     ("tes", "tes berhasil. aku siap chat."),
-    ("hello", "hello! how can I help you?"),
-    ("hi", "hi there!"),
-    ("who are you", "I am CharChatNN, a small neural-network chatbot built from scratch."),
-    ("what can you do", "I can learn dialog patterns from a corpus and reply in terminal chat."),
 ]
 
 
@@ -47,7 +45,8 @@ def main() -> None:
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
     lines = []
-    for _ in range(2):
+    # Lebih banyak pengulangan agar model kecil lebih mudah mempelajari pola.
+    for _ in range(12):
         for user, bot in PAIRS:
             lines.append(f"User: {user}\nBot: {bot}\n")
 
@@ -55,6 +54,10 @@ def main() -> None:
         f.write("\n".join(lines) + "\n")
 
     print(f"Wrote {len(lines)} dialog turns to {out_path}")
+
+
+if __name__ == "__main__":
+    main()
 
 
 if __name__ == "__main__":

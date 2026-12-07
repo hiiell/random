@@ -49,6 +49,8 @@ Contoh parameter:
 - `--lr` learning rate
 - `--epochs` jumlah epoch
 
+Tips: untuk model kecil, jalankan training beberapa kali (resume otomatis jika `model.bin` sudah ada) sampai balasan lebih stabil.
+
 ## 3) Chat di terminal (Python + C++ engine)
 ```bash
 python python/chat.py --model model.bin --temp 0.2 --topk 5 --max-tokens 120
