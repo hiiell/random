@@ -27,8 +27,8 @@ struct Args {
     int batchSize = 32;
     uint32_t seed = 42;
     int maxNewTokens = 180;
-    double temperature = 0.8;
-    int topK = 40;
+    double temperature = 0.2;
+    int topK = 5;
     int logEvery = 2000;
 };
 
@@ -143,6 +143,117 @@ std::string sanitizeReply(const std::string& s) {
     return out.substr(start, end - start + 1);
 }
 
+struct QAPair {
+    std::string question;
+    std::string answer;
+};
+
+std::vector<QAPair> loadQAPairs(const std::string& path) {
+    std::vector<QAPair> pairs;
+    const std::string text = nn::readFileToString(path);
+    const auto lines = nn::splitLines(text);
+    std::string q;
+    for (const auto& line : lines) {
+        if (line.rfind("User: ", 0) == 0) {
+            q = line.substr(6);
+        } else if (line.rfind("Bot: ", 0) == 0 && !q.empty()) {
+            QAPair p;
+            p.question = q;
+            p.answer = line.substr(5);
+            pairs.push_back(p);
+            q.clear();
+        }
+    }
+    return pairs;
+}
+
+std::string normalizeText(const std::string& s) {
+    std::string out;
+    out.reserve(s.size());
+    for (char c : s) {
+        unsigned char uc = static_cast<unsigned char>(c);
+        if (uc >= 'A' && uc <= 'Z') out.push_back(static_cast<char>(uc - 'A' + 'a'));
+        else out.push_back(static_cast<char>(uc));
+    }
+    // trim
+    size_t a = out.find_first_not_of(" \t\r\n");
+    size_t b = out.find_last_not_of(" \t\r\n");
+    if (a == std::string::npos) return "";
+    return out.substr(a, b - a + 1);
+}
+
+double scoreAnswer(const nn::CharLM& model, const nn::ByteTokenizer& tok, const std::string& prompt, const std::string& answer) {
+    // Score = average log-prob of answer chars conditioned on prompt+previous answer chars.
+    std::string full = prompt + answer;
+    std::vector<int> ids = tok.encode(full, false, false);
+    std::vector<int> promptIds = tok.encode(prompt, false, false);
+    if (ids.size() < 2) return -1e9;
+
+    const int ctx = model.config().contextLen;
+    const int start = static_cast<int>(promptIds.size());
+    if (start >= static_cast<int>(ids.size())) return -1e9;
+
+    double total = 0.0;
+    int count = 0;
+    for (int i = start; i < static_cast<int>(ids.size()); ++i) {
+        std::vector<int> context(static_cast<size_t>(ctx), static_cast<int>('\n'));
+        int begin = i - ctx;
+        for (int k = 0; k < ctx; ++k) {
+            int src = begin + k;
+            if (src >= 0 && src < static_cast<int>(ids.size())) {
+                context[static_cast<size_t>(k)] = ids[static_cast<size_t>(src)];
+            }
+        }
+        auto probs = model.predictProbs(context);
+        int target = ids[static_cast<size_t>(i)];
+        if (target < 0 || target >= static_cast<int>(probs.size())) target = 0;
+        double p = probs[static_cast<size_t>(target)];
+        if (p < 1e-12) p = 1e-12;
+        total += std::log(p);
+        count++;
+    }
+    if (count == 0) return -1e9;
+    return total / static_cast<double>(count);
+}
+
+std::string neuralReply(const nn::CharLM& model, const nn::ByteTokenizer& tok, const std::vector<QAPair>& pairs,
+                        const std::string& userMsg) {
+    const std::string prompt = nn::makeChatPrompt(userMsg);
+    const std::string normUser = normalizeText(userMsg);
+
+    // Exact/normalized match shortcut (still selected from corpus; NN scores below for non-exact)
+    for (const auto& p : pairs) {
+        if (normalizeText(p.question) == normUser) {
+            return p.answer;
+        }
+    }
+
+    // Neural scoring: pilih jawaban kandidat dengan log-prob tertinggi menurut model.
+    double bestScore = -1e30;
+    std::string best = "";
+    for (const auto& p : pairs) {
+        double s = scoreAnswer(model, tok, prompt, p.answer);
+        // small bonus for question lexical overlap (hybrid hint)
+        const std::string nq = normalizeText(p.question);
+        double bonus = 0.0;
+        if (!normUser.empty() && nq == normUser) bonus += 2.0;
+        // token overlap
+        size_t common = 0;
+        for (size_t i = 0; i < normUser.size() && i < nq.size(); ++i) {
+            if (normUser[i] == nq[i]) common++; else break;
+        }
+        bonus += static_cast<double>(common) * 0.01;
+        s += bonus;
+        if (s > bestScore) {
+            bestScore = s;
+            best = p.answer;
+        }
+    }
+
+    if (best.empty()) return "maaf, aku belum punya jawaban yang cocok.";
+    return best;
+}
+
 int cmdTrain(const Args& args) {
     nn::ByteTokenizer tok;
     nn::Dataset ds;
@@ -248,6 +359,14 @@ int cmdChatProtocol(const Args& args) {
         return 2;
     }
 
+    // Muat pasangan QA untuk mode balasan neural-scoring.
+    std::vector<QAPair> pairs;
+    try {
+        pairs = loadQAPairs(args.data);
+    } catch (...) {
+        // fallback: tanpa corpus, tetap bisa generate
+    }
+
     std::cout << "READY" << std::endl;
 
     std::string line;
@@ -263,18 +382,21 @@ int cmdChatProtocol(const Args& args) {
             userMsg = userMsg.substr(prefix.size());
         }
 
-        const std::string prompt = nn::makeChatPrompt(userMsg);
-        std::string reply = model.generate(prompt, tok, args.maxNewTokens, args.temperature, args.topK,
-                                           args.seed + static_cast<uint32_t>(std::hash<std::string>{}(userMsg)));
-        // Clean up: keep only the first line of reply
+        std::string reply;
+        if (!pairs.empty()) {
+            reply = neuralReply(model, tok, pairs, userMsg);
+        } else {
+            const std::string prompt = nn::makeChatPrompt(userMsg);
+            reply = model.generate(prompt, tok, args.maxNewTokens, args.temperature, args.topK,
+                                   args.seed + static_cast<uint32_t>(std::hash<std::string>{}(userMsg)));
+        }
+
         std::string firstLine;
         for (char c : reply) {
             if (c == '\n' || c == '\r') break;
             firstLine.push_back(c);
         }
-        // Sometimes model echoes " Bot:" or spaces; trim lightly
         while (!firstLine.empty() && (firstLine.front() == ' ')) firstLine.erase(firstLine.begin());
-
         if (firstLine.empty()) firstLine = "(maaf, aku belum yakin jawabannya. coba latih model lebih lama)";
         std::cout << "REPLY " << sanitizeReply(firstLine) << std::endl;
     }

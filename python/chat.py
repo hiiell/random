@@ -20,12 +20,14 @@ def find_engine(root: str, engine_arg: str | None) -> str:
     return candidates[0]
 
 
-def start_engine(engine: str, model: str, temp: float, topk: int, max_tokens: int) -> subprocess.Popen:
+def start_engine(engine: str, model: str, data: str, temp: float, topk: int, max_tokens: int) -> subprocess.Popen:
     cmd: List[str] = [
         engine,
         "chat-protocol",
         "--model",
         model,
+        "--data",
+        data,
         "--temp",
         str(temp),
         "--topk",
@@ -96,9 +98,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Terminal chat UI untuk CharChatNN (C++ engine)")
     parser.add_argument("--engine", default=None, help="Path ke binary charchatnn(.exe)")
     parser.add_argument("--model", default="model.bin", help="Path model .bin")
-    parser.add_argument("--temp", type=float, default=0.6, help="Temperature sampling")
-    parser.add_argument("--topk", type=int, default=20, help="Top-k sampling")
-    parser.add_argument("--max-tokens", type=int, default=160, help="Maks token/char yang digenerate")
+    parser.add_argument("--data", default="data/dialog.txt", help="Path corpus dialog (untuk neural scoring reply)")
+    parser.add_argument("--temp", type=float, default=0.2, help="Temperature sampling")
+    parser.add_argument("--topk", type=int, default=5, help="Top-k sampling")
+    parser.add_argument("--max-tokens", type=int, default=120, help="Maks token/char yang digenerate")
     args = parser.parse_args()
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -106,6 +109,9 @@ def main() -> int:
     model = args.model
     if not os.path.isabs(model):
         model = os.path.join(root, model)
+    data = args.data
+    if not os.path.isabs(data):
+        data = os.path.join(root, data)
 
     if not os.path.isfile(engine):
         print(f"Engine tidak ditemukan: {engine}")
@@ -124,7 +130,7 @@ def main() -> int:
     print(f"temp   : {args.temp} | topk={args.topk} | max_tokens={args.max_tokens}")
     print("Ketik pesan untuk chat. Gunakan /help untuk perintah.\n")
 
-    proc = start_engine(engine, model, args.temp, args.topk, args.max_tokens)
+    proc = start_engine(engine, model, data, args.temp, args.topk, args.max_tokens)
     try:
         read_until_ready(proc)
     except Exception as e:
