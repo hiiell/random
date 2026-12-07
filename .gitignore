@@ -1,0 +1,24 @@
+# Build outputs
+/build/
+/bin/
+/out/
+*.exe
+*.o
+*.obj
+*.pdb
+*.dll
+*.a
+
+# Model artifacts
+*.bin
+*.ckpt
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor/OS
+.vscode/
+.DS_Store
+Thumbs.db
