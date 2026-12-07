@@ -1,4 +1,4 @@
-# CharChatNN
+# experiment CharChatNN by BigPickle
 
 Proyek **chatbot terminal** berbasis **neural network dari nol** (from scratch) dengan:
 - **C++17** sebagai engine NN (math, training, inference, save/load model)
