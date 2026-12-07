@@ -335,12 +335,13 @@ public:
         std::mt19937 rng(seed);
         std::vector<int> ids = tok.encode(prompt, false, false);
 
-        // Pad/trim context to exact length
-        std::vector<int> context(static_cast<size_t>(cfg_.contextLen), TokenizerConfig::PAD);
+        // Pad/trim context to exact length.
+        // Gunakan newline sebagai padding agar distribusinya mirip data training.
+        const int padId = static_cast<int>('\n');
+        std::vector<int> context(static_cast<size_t>(cfg_.contextLen), padId);
         if (static_cast<int>(ids.size()) >= cfg_.contextLen) {
             context.assign(ids.end() - cfg_.contextLen, ids.end());
         } else {
-            // keep padding at left, copy ids to right
             size_t offset = static_cast<size_t>(cfg_.contextLen) - ids.size();
             for (size_t i = 0; i < ids.size(); ++i) context[offset + i] = ids[i];
         }

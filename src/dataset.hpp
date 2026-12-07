@@ -64,7 +64,7 @@ private:
 
 inline std::string makeChatPrompt(const std::string& userMessage) {
     // Format prompt yang konsisten dengan corpus dialog.
-    return "User: " + userMessage + "\nBot:";
+    return "User: " + userMessage + "\nBot: ";
 }
 
 } // namespace nn
