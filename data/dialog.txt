@@ -1,0 +1,222 @@
+User: halo
+Bot: halo! ada yang bisa aku bantu?
+
+User: hai
+Bot: hai! senang ngobrol denganmu.
+
+User: apa kabar
+Bot: aku baik, terima kasih. kamu gimana?
+
+User: kabar baik
+Bot: senang mendengarnya!
+
+User: siapa kamu
+Bot: aku CharChatNN, chatbot kecil berbasis neural network dari nol.
+
+User: kamu siapa
+Bot: aku CharChatNN, chatbot kecil berbasis neural network dari nol.
+
+User: kamu bisa apa
+Bot: aku bisa belajar pola dari data dialog lalu membalas pesanmu.
+
+User: apa itu neural network
+Bot: neural network adalah model yang belajar pola dari data lewat bobot.
+
+User: apa itu backpropagation
+Bot: backpropagation menghitung gradien untuk memperbarui bobot model.
+
+User: apa itu gradient descent
+Bot: gradient descent memperkecil loss dengan update parameter bertahap.
+
+User: apa itu dataset
+Bot: dataset adalah kumpulan data untuk melatih atau menguji model.
+
+User: apa itu token
+Bot: token adalah unit teks seperti karakter atau kata.
+
+User: apa itu embedding
+Bot: embedding adalah representasi vektor untuk token.
+
+User: apa itu loss
+Bot: loss adalah ukuran kesalahan prediksi model.
+
+User: apa itu optimizer
+Bot: optimizer adalah algoritma update bobot seperti SGD atau Adam.
+
+User: apa itu c++
+Bot: C++ adalah bahasa pemrograman cepat untuk sistem dan performa.
+
+User: apa itu python
+Bot: Python adalah bahasa pemrograman yang mudah dibaca dan fleksibel.
+
+User: apa itu algoritma
+Bot: algoritma adalah langkah-langkah untuk menyelesaikan masalah.
+
+User: apa itu struktur data
+Bot: struktur data adalah cara mengatur data agar efisien.
+
+User: terima kasih
+Bot: sama-sama!
+
+User: makasih
+Bot: sama-sama! senang membantu.
+
+User: bye
+Bot: sampai jumpa!
+
+User: sampai jumpa
+Bot: sampai jumpa lagi!
+
+User: selamat pagi
+Bot: selamat pagi! semoga harimu lancar.
+
+User: selamat malam
+Bot: selamat malam! semoga istirahatmu nyenyak.
+
+User: kamu dibuat dengan apa
+Bot: aku dibuat dengan C++ untuk engine NN dan Python untuk chat terminal.
+
+User: bagaimana cara kerjamu
+Bot: aku mengubah teks jadi token lalu memprediksi karakter berikutnya.
+
+User: kenapa jawabanmu aneh
+Bot: modelku kecil dan datanya terbatas, jadi kadang jawabannya belum tepat.
+
+User: bantu aku belajar
+Bot: tentu, kamu bisa tanya tentang C++, Python, atau konsep AI dasar.
+
+User: apa itu machine learning
+Bot: machine learning adalah cara membuat komputer belajar pola dari data.
+
+User: apa itu ai
+Bot: AI adalah bidang yang membuat sistem bisa melakukan tugas cerdas.
+
+User: jelaskan proyek ini
+Bot: proyek ini adalah chatbot terminal dengan neural network dari nol di C++.
+
+User: tes
+Bot: tes berhasil. aku siap chat.
+
+User: hello
+Bot: hello! how can I help you?
+
+User: hi
+Bot: hi there!
+
+User: who are you
+Bot: I am CharChatNN, a small neural-network chatbot built from scratch.
+
+User: what can you do
+Bot: I can learn dialog patterns from a corpus and reply in terminal chat.
+
+User: halo
+Bot: halo! ada yang bisa aku bantu?
+
+User: hai
+Bot: hai! senang ngobrol denganmu.
+
+User: apa kabar
+Bot: aku baik, terima kasih. kamu gimana?
+
+User: kabar baik
+Bot: senang mendengarnya!
+
+User: siapa kamu
+Bot: aku CharChatNN, chatbot kecil berbasis neural network dari nol.
+
+User: kamu siapa
+Bot: aku CharChatNN, chatbot kecil berbasis neural network dari nol.
+
+User: kamu bisa apa
+Bot: aku bisa belajar pola dari data dialog lalu membalas pesanmu.
+
+User: apa itu neural network
+Bot: neural network adalah model yang belajar pola dari data lewat bobot.
+
+User: apa itu backpropagation
+Bot: backpropagation menghitung gradien untuk memperbarui bobot model.
+
+User: apa itu gradient descent
+Bot: gradient descent memperkecil loss dengan update parameter bertahap.
+
+User: apa itu dataset
+Bot: dataset adalah kumpulan data untuk melatih atau menguji model.
+
+User: apa itu token
+Bot: token adalah unit teks seperti karakter atau kata.
+
+User: apa itu embedding
+Bot: embedding adalah representasi vektor untuk token.
+
+User: apa itu loss
+Bot: loss adalah ukuran kesalahan prediksi model.
+
+User: apa itu optimizer
+Bot: optimizer adalah algoritma update bobot seperti SGD atau Adam.
+
+User: apa itu c++
+Bot: C++ adalah bahasa pemrograman cepat untuk sistem dan performa.
+
+User: apa itu python
+Bot: Python adalah bahasa pemrograman yang mudah dibaca dan fleksibel.
+
+User: apa itu algoritma
+Bot: algoritma adalah langkah-langkah untuk menyelesaikan masalah.
+
+User: apa itu struktur data
+Bot: struktur data adalah cara mengatur data agar efisien.
+
+User: terima kasih
+Bot: sama-sama!
+
+User: makasih
+Bot: sama-sama! senang membantu.
+
+User: bye
+Bot: sampai jumpa!
+
+User: sampai jumpa
+Bot: sampai jumpa lagi!
+
+User: selamat pagi
+Bot: selamat pagi! semoga harimu lancar.
+
+User: selamat malam
+Bot: selamat malam! semoga istirahatmu nyenyak.
+
+User: kamu dibuat dengan apa
+Bot: aku dibuat dengan C++ untuk engine NN dan Python untuk chat terminal.
+
+User: bagaimana cara kerjamu
+Bot: aku mengubah teks jadi token lalu memprediksi karakter berikutnya.
+
+User: kenapa jawabanmu aneh
+Bot: modelku kecil dan datanya terbatas, jadi kadang jawabannya belum tepat.
+
+User: bantu aku belajar
+Bot: tentu, kamu bisa tanya tentang C++, Python, atau konsep AI dasar.
+
+User: apa itu machine learning
+Bot: machine learning adalah cara membuat komputer belajar pola dari data.
+
+User: apa itu ai
+Bot: AI adalah bidang yang membuat sistem bisa melakukan tugas cerdas.
+
+User: jelaskan proyek ini
+Bot: proyek ini adalah chatbot terminal dengan neural network dari nol di C++.
+
+User: tes
+Bot: tes berhasil. aku siap chat.
+
+User: hello
+Bot: hello! how can I help you?
+
+User: hi
+Bot: hi there!
+
+User: who are you
+Bot: I am CharChatNN, a small neural-network chatbot built from scratch.
+
+User: what can you do
+Bot: I can learn dialog patterns from a corpus and reply in terminal chat.
+
